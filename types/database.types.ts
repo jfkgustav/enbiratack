@@ -14,6 +14,34 @@ export type Database = {
   }
   public: {
     Tables: {
+      drinks: {
+        Row: {
+          abv: number | null
+          created_at: string
+          id: string
+          image_url: string | null
+          name: string
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          abv?: number | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          name: string
+          type: string
+        }
+        Update: {
+          abv?: number | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          name?: string
+          type?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -41,6 +69,49 @@ export type Database = {
           username?: string
         }
         Relationships: []
+      }
+      venue_drinks: {
+        Row: {
+          created_at: string
+          drink_id: string
+          id: string
+          price: number
+          size_cl: number | null
+          venue_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          drink_id: string
+          id?: string
+          price: number
+          size_cl?: number | null
+          venue_id: string
+        }
+        Update: {
+          created_at?: string
+          drink_id?: string
+          id?: string
+          price?: number
+          size_cl?: number | null
+          venue_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "venue_drinks_drink_id_fkey"
+            columns: ["drink_id"]
+            isOneToOne: false
+            referencedRelation: "drinks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "venue_drinks_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       venues: {
         Row: {
